@@ -3,8 +3,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StyleSheet, View } from 'react-native';
 import HomeScreen from './screens/HomeScreen';
-import FoodScreen from './screens/FoodScreen';
 import RideScreen from './screens/RideScreen';
+import OrdersScreen from './screens/OrdersScreen';
 import WalletScreen from './screens/WalletScreen';
 import ProfileScreen from './screens/ProfileScreen';
 
@@ -18,20 +18,20 @@ export default function App() {
           screenOptions={{
             tabBarStyle: {
               backgroundColor: '#1E1E1E',
-              borderTopColor: '#333',
-              borderTopWidth: 1,
+              borderTopColor: '#FFD700',
+              borderTopWidth: 2,
               height: 60,
               paddingBottom: 8,
               paddingTop: 8,
             },
-            tabBarActiveTintColor: '#BB86FC',
-            tabBarInactiveTintColor: '#888',
+            tabBarActiveTintColor: '#FFD700',
+            tabBarInactiveTintColor: '#BB86FC',
             headerShown: false,
           }}
         >
           <Tab.Screen name="Home" component={HomeScreen} />
-          <Tab.Screen name="Food" component={FoodScreen} />
-          <Tab.Screen name="Ride" component={RideScreen} />
+          <Tab.Screen name="Rides" component={RideScreen} />
+          <Tab.Screen name="Orders" component={OrdersScreen} />
           <Tab.Screen name="Wallet" component={WalletScreen} />
           <Tab.Screen name="Profile" component={ProfileScreen} />
         </Tab.Navigator>

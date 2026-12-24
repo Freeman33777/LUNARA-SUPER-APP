@@ -153,10 +153,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#BB86FC',
+    color: '#FFD700',
   },
   priceLockedBadge: {
-    backgroundColor: '#BB86FC',
+    backgroundColor: '#FFD700',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
@@ -189,8 +189,8 @@ const styles = StyleSheet.create({
     borderColor: '#333',
   },
   vehicleButtonActive: {
-    backgroundColor: '#BB86FC',
-    borderColor: '#BB86FC',
+    backgroundColor: '#FFD700',
+    borderColor: '#FFD700',
   },
   vehicleButtonText: {
     color: '#FFFFFF',
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   pricingTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#BB86FC',
+    color: '#FFD700',
     marginBottom: 16,
   },
   pricingRow: {
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
   },
   pricingValueHighlight: {
     fontSize: 16,
-    color: '#BB86FC',
+    color: '#FFD700',
     fontWeight: 'bold',
   },
   buttonRow: {
@@ -257,10 +257,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#BB86FC',
+    borderColor: '#FFD700',
   },
   shareButtonText: {
-    color: '#BB86FC',
+    color: '#FFD700',
     fontSize: 16,
     fontWeight: '600',
   },

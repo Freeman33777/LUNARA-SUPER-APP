@@ -5,36 +5,80 @@ export default function HomeScreen() {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.logo}>LUNARA</Text>
+        <Text style={styles.greeting}>Good afternoon, Boss</Text>
+        <View style={styles.locationRow}>
+          <Text style={styles.location}>📍 Kumasi</Text>
+          <View style={styles.walletBadge}>
+            <Text style={styles.walletBalance}>GH₵0.00</Text>
+          </View>
+        </View>
       </View>
 
       <View style={styles.searchContainer}>
         <TextInput
           style={styles.searchBar}
-          placeholder="Search..."
+          placeholder="Where do you want to go?"
           placeholderTextColor="#888"
         />
       </View>
 
-      <View style={styles.cardsContainer}>
-        <TouchableOpacity style={styles.card}>
-          <Text style={styles.cardIcon}>🍔</Text>
-          <Text style={styles.cardTitle}>Food</Text>
+      <View style={styles.buttonsContainer}>
+        <TouchableOpacity style={styles.bigButton}>
+          <Text style={styles.buttonIcon}>🚗</Text>
+          <Text style={styles.buttonText}>Ride</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.card}>
-          <Text style={styles.cardIcon}>🚗</Text>
-          <Text style={styles.cardTitle}>Ride</Text>
+        <TouchableOpacity style={styles.bigButton}>
+          <Text style={styles.buttonIcon}>🍔</Text>
+          <Text style={styles.buttonText}>Food</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.card}>
-          <Text style={styles.cardIcon}>💳</Text>
-          <Text style={styles.cardTitle}>Wallet</Text>
+        <TouchableOpacity style={styles.bigButton}>
+          <Text style={styles.buttonIcon}>🛒</Text>
+          <Text style={styles.buttonText}>Shop</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.card}>
-          <Text style={styles.cardIcon}>🛒</Text>
-          <Text style={styles.cardTitle}>Shop</Text>
+        <TouchableOpacity style={styles.bigButton}>
+          <Text style={styles.buttonIcon}>🏛️</Text>
+          <Text style={styles.buttonText}>Tourism</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.bigButton}>
+          <Text style={styles.buttonIcon}>💳</Text>
+          <Text style={styles.buttonText}>Wallet</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.bigButton}>
+          <Text style={styles.buttonIcon}>•••</Text>
+          <Text style={styles.buttonText}>More</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.nearYouSection}>
+        <Text style={styles.sectionTitle}>Near You in Kumasi</Text>
+        
+        <TouchableOpacity style={styles.placeCard}>
+          <Text style={styles.placeIcon}>🏪</Text>
+          <View style={styles.placeInfo}>
+            <Text style={styles.placeName}>Kejetia Market</Text>
+            <Text style={styles.placeDistance}>2.5 km away</Text>
+          </View>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.placeCard}>
+          <Text style={styles.placeIcon}>🎓</Text>
+          <View style={styles.placeInfo}>
+            <Text style={styles.placeName}>KNUST</Text>
+            <Text style={styles.placeDistance}>4.2 km away</Text>
+          </View>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.placeCard}>
+          <Text style={styles.placeIcon}>🏢</Text>
+          <View style={styles.placeInfo}>
+            <Text style={styles.placeName}>Adum</Text>
+            <Text style={styles.placeDistance}>1.8 km away</Text>
+          </View>
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -49,49 +93,108 @@ const styles = StyleSheet.create({
   header: {
     paddingTop: 60,
     paddingBottom: 20,
+    paddingHorizontal: 20,
+  },
+  greeting: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#FFD700',
+    marginBottom: 8,
+  },
+  locationRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
   },
-  logo: {
-    fontSize: 32,
-    fontWeight: 'bold',
+  location: {
+    fontSize: 16,
     color: '#BB86FC',
-    letterSpacing: 4,
+  },
+  walletBadge: {
+    backgroundColor: '#FFD700',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+  },
+  walletBalance: {
+    color: '#121212',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
   searchContainer: {
     paddingHorizontal: 20,
-    marginBottom: 30,
+    marginBottom: 24,
   },
   searchBar: {
     backgroundColor: '#1E1E1E',
-    borderRadius: 12,
-    padding: 16,
+    borderRadius: 16,
+    padding: 18,
     fontSize: 16,
     color: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#FFD700',
   },
-  cardsContainer: {
+  buttonsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingBottom: 20,
+    marginBottom: 24,
   },
-  card: {
-    width: '48%',
+  bigButton: {
+    width: '31%',
     backgroundColor: '#1E1E1E',
     borderRadius: 16,
-    padding: 24,
+    padding: 20,
     alignItems: 'center',
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: '#333',
-  },
-  cardIcon: {
-    fontSize: 48,
     marginBottom: 12,
+    borderWidth: 2,
+    borderColor: '#BB86FC',
   },
-  cardTitle: {
+  buttonIcon: {
+    fontSize: 36,
+    marginBottom: 8,
+  },
+  buttonText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#BB86FC',
+  },
+  nearYouSection: {
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#FFD700',
+    marginBottom: 16,
+  },
+  placeCard: {
+    flexDirection: 'row',
+    backgroundColor: '#1E1E1E',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#BB86FC',
+  },
+  placeIcon: {
+    fontSize: 40,
+    marginRight: 16,
+  },
+  placeInfo: {
+    flex: 1,
+  },
+  placeName: {
     fontSize: 18,
     fontWeight: '600',
     color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  placeDistance: {
+    fontSize: 14,
+    color: '#888',
   },
 });
