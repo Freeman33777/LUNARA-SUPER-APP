@@ -88,7 +88,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: '#0A1E3C',
   },
   header: {
     paddingTop: 60,
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#FFD700',
+    color: '#C0C8D8',
     marginBottom: 8,
   },
   locationRow: {
@@ -108,16 +108,16 @@ const styles = StyleSheet.create({
   },
   location: {
     fontSize: 16,
-    color: '#BB86FC',
+    color: '#C0C8D8',
   },
   walletBadge: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#C0C8D8',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
   },
   walletBalance: {
-    color: '#121212',
+    color: '#0A1E3C',
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -126,13 +126,13 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   searchBar: {
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 18,
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#0A1E3C',
     borderWidth: 1,
-    borderColor: '#FFD700',
+    borderColor: '#C0C8D8',
   },
   buttonsContainer: {
     flexDirection: 'row',
@@ -143,13 +143,13 @@ const styles = StyleSheet.create({
   },
   bigButton: {
     width: '31%',
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#0A1E3C',
     borderRadius: 16,
     padding: 20,
     alignItems: 'center',
     marginBottom: 12,
     borderWidth: 2,
-    borderColor: '#BB86FC',
+    borderColor: '#C0C8D8',
   },
   buttonIcon: {
     fontSize: 36,
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#BB86FC',
+    color: '#C0C8D8',
   },
   nearYouSection: {
     paddingHorizontal: 20,
@@ -167,18 +167,18 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#FFD700',
+    color: '#C0C8D8',
     marginBottom: 16,
   },
   placeCard: {
     flexDirection: 'row',
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#BB86FC',
+    borderColor: '#C0C8D8',
   },
   placeIcon: {
     fontSize: 40,
@@ -190,11 +190,11 @@ const styles = StyleSheet.create({
   placeName: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: '#0A1E3C',
     marginBottom: 4,
   },
   placeDistance: {
     fontSize: 14,
-    color: '#888',
+    color: '#C0C8D8',
   },
 });

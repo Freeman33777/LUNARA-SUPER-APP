@@ -85,7 +85,7 @@ export default function RideScreen() {
           onChangeText={setDistance}
           keyboardType="decimal-pad"
           placeholder="0"
-          placeholderTextColor="#888"
+          placeholderTextColor="#C0C8D8"
         />
       </View>
 
@@ -97,7 +97,7 @@ export default function RideScreen() {
           onChangeText={setTime}
           keyboardType="decimal-pad"
           placeholder="0"
-          placeholderTextColor="#888"
+          placeholderTextColor="#C0C8D8"
         />
       </View>
 
@@ -140,7 +140,7 @@ export default function RideScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#121212',
+    backgroundColor: '#0A1E3C',
   },
   header: {
     flexDirection: 'row',
@@ -153,16 +153,16 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#FFD700',
+    color: '#C0C8D8',
   },
   priceLockedBadge: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#2EC4B6',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
   },
   priceLockedText: {
-    color: '#121212',
+    color: '#0A1E3C',
     fontSize: 12,
     fontWeight: 'bold',
   },
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    color: '#888',
+    color: '#C0C8D8',
     marginBottom: 8,
   },
   vehicleOptions: {
@@ -181,16 +181,16 @@ const styles = StyleSheet.create({
   },
   vehicleButton: {
     flex: 1,
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#0A1E3C',
     padding: 14,
     borderRadius: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#333',
+    borderColor: '#C0C8D8',
   },
   vehicleButtonActive: {
-    backgroundColor: '#FFD700',
-    borderColor: '#FFD700',
+    backgroundColor: '#C0C8D8',
+    borderColor: '#C0C8D8',
   },
   vehicleButtonText: {
     color: '#FFFFFF',
@@ -198,29 +198,29 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   vehicleButtonTextActive: {
-    color: '#121212',
+    color: '#0A1E3C',
   },
   input: {
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     fontSize: 18,
-    color: '#FFFFFF',
+    color: '#0A1E3C',
     borderWidth: 1,
-    borderColor: '#333',
+    borderColor: '#C0C8D8',
   },
   pricingCard: {
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#FFFFFF',
     margin: 20,
     padding: 20,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#333',
+    borderColor: '#C0C8D8',
   },
   pricingTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FFD700',
+    color: '#0A1E3C',
     marginBottom: 16,
   },
   pricingRow: {
@@ -228,20 +228,20 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#333',
+    borderBottomColor: '#C0C8D8',
   },
   pricingLabel: {
     fontSize: 16,
-    color: '#888',
+    color: '#C0C8D8',
   },
   pricingValue: {
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#0A1E3C',
     fontWeight: '600',
   },
   pricingValueHighlight: {
     fontSize: 16,
-    color: '#FFD700',
+    color: '#2EC4B6',
     fontWeight: 'bold',
   },
   buttonRow: {
@@ -252,27 +252,27 @@ const styles = StyleSheet.create({
   },
   shareButton: {
     flex: 1,
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#0A1E3C',
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#FFD700',
+    borderColor: '#C0C8D8',
   },
   shareButtonText: {
-    color: '#FFD700',
+    color: '#C0C8D8',
     fontSize: 16,
     fontWeight: '600',
   },
   sosButton: {
-    backgroundColor: '#CF6679',
+    backgroundColor: '#CE1126',
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
     width: 80,
   },
   sosButtonText: {
-    color: '#121212',
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',
   },
