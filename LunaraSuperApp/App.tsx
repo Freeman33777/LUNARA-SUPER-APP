@@ -17,15 +17,15 @@ export default function App() {
         <Tab.Navigator
           screenOptions={{
             tabBarStyle: {
-              backgroundColor: '#0A1E3C',
-              borderTopColor: '#C0C8D8',
+              backgroundColor: '#0A0A0A',
+              borderTopColor: '#B0B0B0',
               borderTopWidth: 2,
               height: 60,
               paddingBottom: 8,
               paddingTop: 8,
             },
-            tabBarActiveTintColor: '#C0C8D8',
-            tabBarInactiveTintColor: '#FFFFFF',
+            tabBarActiveTintColor: '#B0B0B0',
+            tabBarInactiveTintColor: '#141414',
             headerShown: false,
           }}
         >
@@ -44,6 +44,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A1E3C',
+    backgroundColor: '#0A0A0A',
   },
 });

@@ -18,7 +18,7 @@ export default function HomeScreen() {
         <TextInput
           style={styles.searchBar}
           placeholder="Where do you want to go?"
-          placeholderTextColor="#888"
+          placeholderTextColor="#0A2342"
         />
       </View>
 
@@ -88,7 +88,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A1E3C',
+    backgroundColor: '#0A2342',
   },
   header: {
     paddingTop: 60,
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#C0C8D8',
+    color: '#FFFFFF',
     marginBottom: 8,
   },
   locationRow: {
@@ -108,16 +108,16 @@ const styles = StyleSheet.create({
   },
   location: {
     fontSize: 16,
-    color: '#C0C8D8',
+    color: '#FFFFFF',
   },
   walletBadge: {
-    backgroundColor: '#C0C8D8',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
   },
   walletBalance: {
-    color: '#0A1E3C',
+    color: '#0A2342',
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -130,9 +130,9 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 18,
     fontSize: 16,
-    color: '#0A1E3C',
+    color: '#0A2342',
     borderWidth: 1,
-    borderColor: '#C0C8D8',
+    borderColor: '#0A2342',
   },
   buttonsContainer: {
     flexDirection: 'row',
@@ -143,13 +143,13 @@ const styles = StyleSheet.create({
   },
   bigButton: {
     width: '31%',
-    backgroundColor: '#0A1E3C',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
     alignItems: 'center',
     marginBottom: 12,
-    borderWidth: 2,
-    borderColor: '#C0C8D8',
+    borderWidth: 1,
+    borderColor: '#0A2342',
   },
   buttonIcon: {
     fontSize: 36,
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#C0C8D8',
+    color: '#0A2342',
   },
   nearYouSection: {
     paddingHorizontal: 20,
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#C0C8D8',
+    color: '#FFFFFF',
     marginBottom: 16,
   },
   placeCard: {
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#C0C8D8',
+    borderColor: '#0A2342',
   },
   placeIcon: {
     fontSize: 40,
@@ -190,11 +190,12 @@ const styles = StyleSheet.create({
   placeName: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#0A1E3C',
+    color: '#0A2342',
     marginBottom: 4,
   },
   placeDistance: {
     fontSize: 14,
-    color: '#C0C8D8',
+    color: '#0A2342',
   },
 });
+
