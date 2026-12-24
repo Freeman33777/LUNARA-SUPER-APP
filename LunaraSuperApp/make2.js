@@ -1,1 +1,1 @@
-console.log(" Hello from make2);
+console.log(" Hello from make2");

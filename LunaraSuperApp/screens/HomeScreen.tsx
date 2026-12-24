@@ -1,16 +1,19 @@
 import React from 'react';
 import { View, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 export default function HomeScreen() {
+  const navigation = useNavigation<any>();
+
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.greeting}>Good afternoon, Boss</Text>
         <View style={styles.locationRow}>
           <Text style={styles.location}>📍 Kumasi</Text>
-          <View style={styles.walletBadge}>
+          <TouchableOpacity style={styles.walletBadge} onPress={() => navigation.navigate('Wallet')}>
             <Text style={styles.walletBalance}>GH₵0.00</Text>
-          </View>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -23,32 +26,32 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.buttonsContainer}>
-        <TouchableOpacity style={styles.bigButton}>
+        <TouchableOpacity style={styles.bigButton} onPress={() => navigation.navigate('Rides')}>
           <Text style={styles.buttonIcon}>🚗</Text>
           <Text style={styles.buttonText}>Ride</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.bigButton}>
+        <TouchableOpacity style={styles.bigButton} onPress={() => navigation.navigate('Food')}>
           <Text style={styles.buttonIcon}>🍔</Text>
           <Text style={styles.buttonText}>Food</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.bigButton}>
+        <TouchableOpacity style={styles.bigButton} onPress={() => navigation.navigate('Shop')}>
           <Text style={styles.buttonIcon}>🛒</Text>
           <Text style={styles.buttonText}>Shop</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.bigButton}>
+        <TouchableOpacity style={styles.bigButton} onPress={() => navigation.navigate('Tourism')}>
           <Text style={styles.buttonIcon}>🏛️</Text>
           <Text style={styles.buttonText}>Tourism</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.bigButton}>
+        <TouchableOpacity style={styles.bigButton} onPress={() => navigation.navigate('Wallet')}>
           <Text style={styles.buttonIcon}>💳</Text>
           <Text style={styles.buttonText}>Wallet</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.bigButton}>
+        <TouchableOpacity style={styles.bigButton} onPress={() => navigation.navigate('More')}>
           <Text style={styles.buttonIcon}>•••</Text>
           <Text style={styles.buttonText}>More</Text>
         </TouchableOpacity>
@@ -57,7 +60,7 @@ export default function HomeScreen() {
       <View style={styles.nearYouSection}>
         <Text style={styles.sectionTitle}>Near You in Kumasi</Text>
         
-        <TouchableOpacity style={styles.placeCard}>
+        <TouchableOpacity style={styles.placeCard} onPress={() => navigation.navigate('Shop')}>
           <Text style={styles.placeIcon}>🏪</Text>
           <View style={styles.placeInfo}>
             <Text style={styles.placeName}>Kejetia Market</Text>
@@ -65,7 +68,7 @@ export default function HomeScreen() {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.placeCard}>
+        <TouchableOpacity style={styles.placeCard} onPress={() => navigation.navigate('Tourism')}>
           <Text style={styles.placeIcon}>🎓</Text>
           <View style={styles.placeInfo}>
             <Text style={styles.placeName}>KNUST</Text>
@@ -73,7 +76,7 @@ export default function HomeScreen() {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.placeCard}>
+        <TouchableOpacity style={styles.placeCard} onPress={() => navigation.navigate('Shop')}>
           <Text style={styles.placeIcon}>🏢</Text>
           <View style={styles.placeInfo}>
             <Text style={styles.placeName}>Adum</Text>
@@ -198,4 +201,5 @@ const styles = StyleSheet.create({
     color: '#0A2342',
   },
 });
+
 

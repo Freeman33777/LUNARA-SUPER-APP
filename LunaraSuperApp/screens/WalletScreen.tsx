@@ -4,7 +4,21 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function WalletScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Wallet</Text>
+      <Text style={styles.title}>Lunara Wallet</Text>
+      <View style={styles.card}>
+        <Text style={styles.cardIcon}>💳</Text>
+        <View style={styles.cardInfo}>
+          <Text style={styles.cardName}>Current Balance</Text>
+          <Text style={styles.cardBalance}>GH₵ 0.00</Text>
+        </View>
+      </View>
+      <View style={styles.card}>
+        <Text style={styles.cardIcon}>➕</Text>
+        <View style={styles.cardInfo}>
+          <Text style={styles.cardName}>Top Up Wallet</Text>
+          <Text style={styles.cardDesc}>Add funds via Mobile Money or Card</Text>
+        </View>
+      </View>
     </View>
   );
 }
@@ -12,13 +26,47 @@ export default function WalletScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0A0A',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#0A2342',
+    paddingTop: 60,
+    paddingHorizontal: 20,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#B0B0B0',
+    color: '#FFFFFF',
+    marginBottom: 20,
+  },
+  card: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#0A2342',
+  },
+  cardIcon: {
+    fontSize: 36,
+    marginRight: 16,
+  },
+  cardInfo: {
+    flex: 1,
+  },
+  cardName: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#0A2342',
+    marginBottom: 4,
+  },
+  cardBalance: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#0A2342',
+  },
+  cardDesc: {
+    fontSize: 14,
+    color: '#0A2342',
   },
 });
+
