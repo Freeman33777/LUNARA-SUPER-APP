@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Linking,
+  Modal,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,7 +13,10 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { formatAddressLine, useAddresses } from '../context/AddressContext';
 import { useCart } from '../context/CartContext';
+import { useSettlement } from '../context/SettlementContext';
+import { useRatings } from '../context/RatingContext';
 import LiveTrackingMap from '../components/LiveTrackingMap';
+import { formatGhs, getCodAmounts } from '../utils/codSettlement';
 import {
   ROUTE_KM,
   TRACKING_ROUTE,
@@ -355,6 +359,8 @@ export default function FoodScreen() {
   const route = useRoute<any>();
   const { selectedAddress } = useAddresses();
   const { cart, addToCart, setItemQuantity, clearCart } = useCart();
+  const { recordCodDelivery, codOrders, isRiderBlocked } = useSettlement();
+  const { addRatings } = useRatings();
   const initialQuery =
     typeof route.params?.query === 'string' ? route.params.query : '';
 
@@ -376,6 +382,14 @@ export default function FoodScreen() {
   const [releaseMethod, setReleaseMethod] = useState<
     'customer' | 'auto' | null
   >(null);
+  const [ratingStep, setRatingStep] = useState<
+    'seller' | 'rider' | 'thanks' | null
+  >(null);
+  const [sellerStars, setSellerStars] = useState(0);
+  const [riderStars, setRiderStars] = useState(0);
+  const [sellerComment, setSellerComment] = useState('');
+  const [riderComment, setRiderComment] = useState('');
+  const [ratingError, setRatingError] = useState<string | null>(null);
 
   // Home opens Food with a query (search, category or banner) or a dishId
   // (a Popular Near You card). Every navigation passes a fresh requestId.
@@ -403,6 +417,12 @@ export default function FoodScreen() {
     setTrackingProgress(TRACKING_START);
     setPaymentReleased(false);
     setReleaseMethod(null);
+    setRatingStep(null);
+    setSellerStars(0);
+    setRiderStars(0);
+    setSellerComment('');
+    setRiderComment('');
+    setRatingError(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.params?.requestId]);
 
@@ -488,6 +508,26 @@ export default function FoodScreen() {
     return () => clearTimeout(timeout);
   }, [placedOrder, orderIsCash, trackingStage, paymentReleased]);
 
+  const codSettlement =
+    placedOrder && orderIsCash
+      ? getCodAmounts(placedOrder.total, DELIVERY_FEE)
+      : null;
+  const currentCodSettlement =
+    placedOrder && orderIsCash
+      ? codOrders.find((order) => order.orderNumber === placedOrder.number)
+      : undefined;
+
+  // Once a COD delivery is completed, the rider holds the seller's food
+  // amount until they settle it through Rider Wallet.
+  useEffect(() => {
+    if (!placedOrder || !orderIsCash || trackingStage < 2) return;
+    recordCodDelivery({
+      orderNumber: placedOrder.number,
+      total: placedOrder.total,
+      riderFee: DELIVERY_FEE,
+    });
+  }, [placedOrder, orderIsCash, trackingStage, recordCodDelivery]);
+
   const openDetail = (dishId: string) => {
     setDetailId(dishId);
     setCartOpen(false);
@@ -519,6 +559,12 @@ export default function FoodScreen() {
       setTrackingOpen(false);
       setPaymentReleased(false);
       setReleaseMethod(null);
+      setRatingStep(null);
+      setSellerStars(0);
+      setRiderStars(0);
+      setSellerComment('');
+      setRiderComment('');
+      setRatingError(null);
       setTrackingProgress(TRACKING_START);
       setCheckoutOpen(false);
       setDetailId(null);
@@ -593,6 +639,12 @@ export default function FoodScreen() {
     setTrackingProgress(TRACKING_START);
     setPaymentReleased(false);
     setReleaseMethod(null);
+    setRatingStep(null);
+    setSellerStars(0);
+    setRiderStars(0);
+    setSellerComment('');
+    setRiderComment('');
+    setRatingError(null);
     setNotice(null);
     setQuantity(1);
   };
@@ -614,7 +666,60 @@ export default function FoodScreen() {
     if (!placedOrder) return;
     setPaymentReleased(true);
     setReleaseMethod('customer');
+    setSellerStars(0);
+    setRiderStars(0);
+    setSellerComment('');
+    setRiderComment('');
+    setRatingError(null);
+    setRatingStep('seller');
   };
+
+  const goToRiderRating = () => {
+    if (sellerStars < 1) {
+      setRatingError('Please select a star rating for the food.');
+      return;
+    }
+    setRatingError(null);
+    setRatingStep('rider');
+  };
+
+  const submitRatings = () => {
+    if (riderStars < 1) {
+      setRatingError('Please select a star rating for the rider.');
+      return;
+    }
+    addRatings(sellerStars, riderStars);
+    setRatingError(null);
+    setRatingStep('thanks');
+  };
+
+  const finishRating = () => {
+    setRatingStep(null);
+    setSellerStars(0);
+    setRiderStars(0);
+    setSellerComment('');
+    setRiderComment('');
+    setRatingError(null);
+    setPlacedOrder(null);
+    setTrackingOpen(false);
+    setPaymentReleased(false);
+    setReleaseMethod(null);
+    setTrackingProgress(TRACKING_START);
+    setCheckoutOpen(false);
+    setDetailId(null);
+    setCartOpen(false);
+    setNotice(null);
+    navigation.navigate('Home');
+  };
+
+  useEffect(() => {
+    if (ratingStep !== 'thanks') return;
+    const timeout = setTimeout(() => {
+      finishRating();
+    }, 1800);
+    return () => clearTimeout(timeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ratingStep]);
 
   const openReportProblem = () => {
     if (!placedOrder) return;
@@ -1117,6 +1222,47 @@ export default function FoodScreen() {
             })}
           </View>
 
+          {trackingRole === 'rider' &&
+          orderIsCash &&
+          trackingStage === 2 &&
+          codSettlement ? (
+            <View style={styles.riderSettlementCard}>
+              <Text style={styles.riderSettlementEyebrow}>
+                COD RIDER SETTLEMENT
+              </Text>
+              <Text style={styles.riderSettlementText}>
+                You collected {formatGhs(codSettlement.total)} cash from
+                customer. Keep {formatGhs(codSettlement.riderFee)} as your pay.
+                You owe Lunara {formatGhs(codSettlement.foodAmount)} for seller.
+              </Text>
+              {currentCodSettlement?.status === 'settled' ? (
+                <Text style={styles.riderSettlementSettled}>
+                  ✓ Settled with Lunara
+                </Text>
+              ) : null}
+              <TouchableOpacity
+                style={styles.riderWalletButton}
+                onPress={() =>
+                  navigation.navigate('RiderWallet', {
+                    source: 'rider',
+                    requestId: Date.now(),
+                  })
+                }
+                accessibilityRole="button"
+                accessibilityLabel="Open Rider Wallet"
+              >
+                <Text style={styles.riderWalletButtonText}>
+                  Open Rider Wallet
+                </Text>
+              </TouchableOpacity>
+              {isRiderBlocked ? (
+                <Text style={styles.riderBlockedNotice}>
+                  Settle your wallet to take new orders.
+                </Text>
+              ) : null}
+            </View>
+          ) : null}
+
           {trackingRole === 'customer' && trackingStage === 2 ? (
             paymentReleased ? (
               <View style={styles.releasedCard} accessibilityLiveRegion="polite">
@@ -1140,7 +1286,7 @@ export default function FoodScreen() {
               <View style={styles.deliveryActionCard}>
                 <Text style={styles.deliveryActionTitle}>Cash on Delivery</Text>
                 <Text style={styles.deliveryActionText}>
-                  You paid cash to rider.
+                  You paid cash to rider. Confirm you received your food.
                 </Text>
                 <TouchableOpacity
                   style={styles.confirmButton}
@@ -1159,17 +1305,17 @@ export default function FoodScreen() {
                   Delivery confirmation
                 </Text>
                 <Text style={styles.deliveryActionText}>
-                  Confirm to release payment. If you don't confirm within 2
-                  hours, payment releases automatically.
+                  Confirm to release payment to seller. If you don't confirm
+                  within 2 hours, payment releases automatically.
                 </Text>
                 <TouchableOpacity
                   style={styles.confirmButton}
                   onPress={confirmDelivery}
                   accessibilityRole="button"
-                  accessibilityLabel="Confirm Delivered - Release Payment"
+                  accessibilityLabel="Confirm Delivered"
                 >
                   <Text style={styles.confirmButtonText}>
-                    Confirm Delivered - Release Payment
+                    Confirm Delivered
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -1241,6 +1387,159 @@ export default function FoodScreen() {
             <Text style={styles.homeLinkText}>Back to Order</Text>
           </TouchableOpacity>
         </ScrollView>
+        {ratingStep !== null ? (
+          <Modal
+            visible
+            transparent
+            animationType="fade"
+            onRequestClose={() => {}}
+          >
+            <View style={styles.ratingOverlay}>
+              <View style={styles.ratingCard}>
+                {ratingStep === 'seller' ? (
+                  <>
+                    <Text style={styles.ratingStepLabel}>STEP 1 OF 2</Text>
+                    <Text style={styles.ratingTitle}>Rate Seller / Food</Text>
+                    <Text style={styles.ratingSubtitle}>
+                      Food quality? Hot / Fresh?
+                    </Text>
+                    <View style={styles.ratingStarsRow}>
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <TouchableOpacity
+                          key={star}
+                          style={styles.ratingStarButton}
+                          onPress={() => {
+                            setSellerStars(star);
+                            setRatingError(null);
+                          }}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Food rating ${star} ${
+                            star === 1 ? 'star' : 'stars'
+                          }`}
+                          accessibilityState={{
+                            selected: sellerStars === star,
+                          }}
+                          hitSlop={6}
+                        >
+                          <Text
+                            style={[
+                              styles.ratingStar,
+                              star <= sellerStars && styles.ratingStarActive,
+                            ]}
+                          >
+                            ★
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                    <TextInput
+                      style={styles.ratingCommentInput}
+                      value={sellerComment}
+                      onChangeText={setSellerComment}
+                      placeholder="Comment (optional)"
+                      placeholderTextColor={BRAND.muted}
+                      multiline
+                      textAlignVertical="top"
+                      accessibilityLabel="Food comment (optional)"
+                    />
+                    {ratingError ? (
+                      <Text style={styles.ratingError}>{ratingError}</Text>
+                    ) : null}
+                    <TouchableOpacity
+                      style={styles.ratingPrimaryButton}
+                      onPress={goToRiderRating}
+                      accessibilityRole="button"
+                      accessibilityLabel="Next - Rate Rider"
+                    >
+                      <Text style={styles.ratingPrimaryButtonText}>
+                        Next - Rate Rider
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                ) : ratingStep === 'rider' ? (
+                  <>
+                    <Text style={styles.ratingStepLabel}>STEP 2 OF 2</Text>
+                    <Text style={styles.ratingTitle}>Rate Rider</Text>
+                    <Text style={styles.ratingSubtitle}>
+                      Rider was polite? Fast? Food handled well?
+                    </Text>
+                    <View style={styles.ratingStarsRow}>
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <TouchableOpacity
+                          key={star}
+                          style={styles.ratingStarButton}
+                          onPress={() => {
+                            setRiderStars(star);
+                            setRatingError(null);
+                          }}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Rider rating ${star} ${
+                            star === 1 ? 'star' : 'stars'
+                          }`}
+                          accessibilityState={{
+                            selected: riderStars === star,
+                          }}
+                          hitSlop={6}
+                        >
+                          <Text
+                            style={[
+                              styles.ratingStar,
+                              star <= riderStars && styles.ratingStarActive,
+                            ]}
+                          >
+                            ★
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                    <TextInput
+                      style={styles.ratingCommentInput}
+                      value={riderComment}
+                      onChangeText={setRiderComment}
+                      placeholder="Comment (optional)"
+                      placeholderTextColor={BRAND.muted}
+                      multiline
+                      textAlignVertical="top"
+                      accessibilityLabel="Rider comment (optional)"
+                    />
+                    {ratingError ? (
+                      <Text style={styles.ratingError}>{ratingError}</Text>
+                    ) : null}
+                    <TouchableOpacity
+                      style={styles.ratingPrimaryButton}
+                      onPress={submitRatings}
+                      accessibilityRole="button"
+                      accessibilityLabel="Submit Ratings"
+                    >
+                      <Text style={styles.ratingPrimaryButtonText}>
+                        Submit Ratings
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                ) : (
+                  <>
+                    <View style={styles.ratingThanksIcon}>
+                      <Text style={styles.ratingThanksCheck}>✓</Text>
+                    </View>
+                    <Text style={styles.ratingThanksTitle}>
+                      Thank you! Your rating helps Lunara.
+                    </Text>
+                    <TouchableOpacity
+                      style={styles.ratingPrimaryButton}
+                      onPress={finishRating}
+                      accessibilityRole="button"
+                      accessibilityLabel="Back to Home"
+                    >
+                      <Text style={styles.ratingPrimaryButtonText}>
+                        Back to Home
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                )}
+              </View>
+            </View>
+          </Modal>
+        ) : null}
       </View>
     );
   }
@@ -2604,5 +2903,155 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
     marginTop: 2,
+  },
+  riderSettlementCard: {
+    backgroundColor: BRAND.navy,
+    borderRadius: 16,
+    marginHorizontal: 16,
+    marginTop: 14,
+    padding: 14,
+  },
+  riderSettlementEyebrow: {
+    color: BRAND.onNavyMuted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+  },
+  riderSettlementText: {
+    color: BRAND.white,
+    fontSize: 13,
+    lineHeight: 19,
+    fontWeight: '600',
+    marginTop: 6,
+  },
+  riderSettlementSettled: {
+    color: BRAND.onNavyMuted,
+    fontSize: 12,
+    fontWeight: '800',
+    marginTop: 10,
+  },
+  riderWalletButton: {
+    backgroundColor: BRAND.white,
+    borderRadius: 12,
+    paddingVertical: 11,
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  riderWalletButtonText: {
+    color: BRAND.navy,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  riderBlockedNotice: {
+    color: BRAND.onNavyMuted,
+    fontSize: 12,
+    lineHeight: 18,
+    fontWeight: '700',
+    marginTop: 10,
+  },
+
+  // Rating popup
+  ratingOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    backgroundColor: 'rgba(10, 35, 66, 0.72)',
+  },
+  ratingCard: {
+    width: '100%',
+    backgroundColor: BRAND.white,
+    borderRadius: 22,
+    padding: 22,
+  },
+  ratingStepLabel: {
+    color: MUTED,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.4,
+  },
+  ratingTitle: {
+    color: BRAND.navy,
+    fontSize: 24,
+    fontWeight: '800',
+    marginTop: 4,
+  },
+  ratingSubtitle: {
+    color: MUTED,
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 4,
+  },
+  ratingStarsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 16,
+    marginBottom: 4,
+  },
+  ratingStarButton: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ratingStar: {
+    color: BRAND.silverMid,
+    fontSize: 36,
+    fontWeight: '800',
+    lineHeight: 40,
+  },
+  ratingStarActive: { color: BRAND.navy },
+  ratingCommentInput: {
+    minHeight: 78,
+    backgroundColor: BRAND.white,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: BRAND.border,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 13,
+    color: BRAND.ink,
+    marginTop: 8,
+  },
+  ratingError: {
+    color: BRAND.navy,
+    fontSize: 12,
+    lineHeight: 18,
+    fontWeight: '700',
+    marginTop: 8,
+  },
+  ratingPrimaryButton: {
+    backgroundColor: BRAND.navy,
+    borderRadius: 14,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginTop: 14,
+  },
+  ratingPrimaryButtonText: {
+    color: BRAND.white,
+    fontSize: 14,
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  ratingThanksIcon: {
+    alignSelf: 'center',
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: BRAND.goldSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  ratingThanksCheck: {
+    color: BRAND.navy,
+    fontSize: 26,
+    fontWeight: '800',
+  },
+  ratingThanksTitle: {
+    color: BRAND.navy,
+    fontSize: 22,
+    lineHeight: 29,
+    fontWeight: '800',
+    textAlign: 'center',
   },
 });

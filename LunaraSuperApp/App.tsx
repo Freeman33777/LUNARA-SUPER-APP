@@ -17,9 +17,12 @@ import MoreScreen from './screens/MoreScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import AddressBookScreen from './screens/AddressBookScreen';
 import ReportProblemScreen from './screens/ReportProblemScreen';
+import RiderWalletScreen from './screens/RiderWalletScreen';
 import LunaraTabBar from './components/LunaraTabBar';
 import { AddressProvider } from './context/AddressContext';
 import { CartProvider } from './context/CartContext';
+import { SettlementProvider } from './context/SettlementContext';
+import { RatingProvider } from './context/RatingContext';
 import { COLORS } from './screens/theme';
 
 const Tab = createBottomTabNavigator();
@@ -73,7 +76,9 @@ export default function App() {
   return (
     <AddressProvider>
       <CartProvider>
-        <NavigationContainer theme={NAV_THEME}>
+        <SettlementProvider>
+          <RatingProvider>
+            <NavigationContainer theme={NAV_THEME}>
           <View style={styles.container}>
             <Tab.Navigator
               initialRouteName="Home"
@@ -100,10 +105,15 @@ export default function App() {
 
               {/* Order-protection issue reporting, opened after delivery */}
               <Tab.Screen name="ReportProblem" component={ReportProblemScreen} />
+
+              {/* Rider wallet and COD settlement views */}
+              <Tab.Screen name="RiderWallet" component={RiderWalletScreen} />
             </Tab.Navigator>
             <StatusBar style="light" />
           </View>
-        </NavigationContainer>
+            </NavigationContainer>
+          </RatingProvider>
+        </SettlementProvider>
       </CartProvider>
     </AddressProvider>
   );

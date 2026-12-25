@@ -51,6 +51,12 @@ const ACCOUNT_LINKS: {
     route: 'Addresses',
   },
   {
+    icon: '🛵',
+    label: 'Rider Wallet',
+    detail: 'COD settlements, MoMo repayment and seller payouts.',
+    route: 'RiderWallet',
+  },
+  {
     icon: '🔔',
     label: 'Notifications',
     detail: 'Order updates, ride alerts and offers are switched on.',
@@ -89,6 +95,13 @@ export default function ProfileScreen() {
   const openLink = (link: (typeof ACCOUNT_LINKS)[number]) => {
     if (link.route === 'Addresses') {
       navigation.navigate('Addresses', {
+        source: 'profile',
+        requestId: Date.now(),
+      });
+      return;
+    }
+    if (link.route === 'RiderWallet') {
+      navigation.navigate('RiderWallet', {
         source: 'profile',
         requestId: Date.now(),
       });
